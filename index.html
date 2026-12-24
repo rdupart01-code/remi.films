@@ -3,225 +3,680 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rémi Dupart — Vidéaste & Photographe</title>
+<title>remi.films — Vidéaste & Photographe à Valence</title>
+<meta name="description" content="remi.films — Rémi Dupart, vidéaste et photographe à Valence. Vidéos pour restaurants, boîtes de nuit, BTP et collectivités.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
   :root {
-    --bg: #0b0b0c;
-    --bg-2: #141416;
-    --text: #f2f2f2;
-    --muted: #9a9aa0;
+    --bg: #07070a;
+    --panel: rgba(255,255,255,0.035);
+    --panel-2: rgba(255,255,255,0.06);
+    --line: rgba(255,255,255,0.09);
+    --text: #f4f2f2;
+    --muted: #a19c9e;
     --red: #e11d2e;
-    --red-dark: #9e0f1c;
+    --red-soft: #ff4d5c;
+    --display: "Syne", system-ui, sans-serif;
+    --body: "Manrope", system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     background: var(--bg); color: var(--text);
-    font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.6;
+    font-family: var(--body); line-height: 1.6; overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
   [hidden] { display: none !important; }
+  ::selection { background: var(--red); color: #fff; }
 
-  header {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-    padding: 1rem 6vw; gap: .6rem;
-    background: rgba(11,11,12,0.9); backdrop-filter: blur(8px);
+  /* ---------- Fond : halo + grain ---------- */
+  .aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+  .aurora span {
+    position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55;
+    animation: drift 22s ease-in-out infinite alternate;
   }
-  .logo { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-  .logo span { color: var(--red); }
-  nav a {
-    margin-left: 1.2rem; font-size: .8rem; text-transform: uppercase;
-    letter-spacing: .1em; color: var(--muted); transition: color .2s;
+  .aurora .a1 { width: 60vw; height: 60vw; left: -15vw; top: -20vw; background: #8a0d18; }
+  .aurora .a2 { width: 45vw; height: 45vw; right: -10vw; top: 10vh; background: #b3122a; animation-duration: 28s; opacity: .35; }
+  .aurora .a3 { width: 50vw; height: 40vw; left: 25vw; bottom: -25vw; background: #4a0710; animation-duration: 34s; }
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(6vw, 4vh) scale(1.12); }
   }
-  nav a:hover, nav a.active { color: var(--red); }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-  .view { min-height: 100vh; padding: 8rem 6vw 5rem; }
-  .view.hero-view {
-    display: flex; flex-direction: column; justify-content: center;
-    background:
-      linear-gradient(90deg, rgba(11,11,12,.95) 30%, rgba(11,11,12,.4)),
-      radial-gradient(circle at 80% 20%, rgba(225,29,46,.35), transparent 50%),
-      var(--bg);
+  /* ---------- Menu pastille ---------- */
+  .nav {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50;
+    display: flex; gap: 2px; padding: 5px;
+    background: rgba(14,12,14,.72); border: 1px solid var(--line);
+    border-radius: 999px; backdrop-filter: blur(14px);
+    max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none;
   }
-  .kicker {
-    color: var(--red); text-transform: uppercase;
-    letter-spacing: .25em; font-size: .85rem; margin-bottom: 1rem;
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    padding: .5rem 1rem; border-radius: 999px; font-size: .85rem; font-weight: 600;
+    color: var(--muted); white-space: nowrap; transition: color .2s, background .2s;
   }
-  h1 {
-    font-size: clamp(2.8rem, 8vw, 6rem); line-height: .95;
-    font-weight: 900; text-transform: uppercase;
+  .nav a:hover { color: var(--text); }
+  .nav a.active { background: var(--red); color: #fff; }
+
+  /* ---------- Structure ---------- */
+  section { padding: 7rem 6vw; position: relative; }
+  .wrap { max-width: 1150px; margin: 0 auto; }
+  h2.title {
+    font-family: var(--display); font-weight: 800; letter-spacing: -.02em;
+    font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; margin-bottom: 2.5rem;
   }
-  h1 em { font-style: normal; color: var(--red); }
-  .lead { margin-top: 1.5rem; max-width: 560px; color: var(--muted); }
-  h2 {
-    font-size: clamp(2rem, 4vw, 3rem); text-transform: uppercase;
-    font-weight: 800; margin-bottom: 2rem;
+  .eyebrow {
+    display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--red-soft); margin-bottom: 1rem;
   }
-  h2::after {
-    content: ""; display: block; width: 60px; height: 4px;
-    background: var(--red); margin-top: .7rem;
+  .hl { color: var(--red-soft); font-weight: 600; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
+    backdrop-filter: blur(6px);
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .35rem .8rem; border-radius: 999px; font-size: .78rem; font-weight: 600;
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
   }
   .btn {
-    display: inline-block; margin-top: 1.5rem; padding: .85rem 1.6rem;
-    background: var(--red); color: #fff; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .08em; font-size: .85rem;
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .85rem 1.5rem; border-radius: 999px; font-weight: 700; font-size: .9rem;
+    background: var(--red); color: #fff; border: 0; cursor: pointer;
+    box-shadow: 0 8px 30px rgba(225,29,46,.35); transition: transform .2s, box-shadow .2s;
+    font-family: var(--body);
   }
-  .btn:hover { background: var(--red-dark); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 38px rgba(225,29,46,.5); }
+  .btn.ghost { background: var(--panel-2); border: 1px solid var(--line); box-shadow: none; }
 
-  .grid {
-    display: grid; gap: 1.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Accueil ---------- */
+  #accueil { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding-top: 6.5rem; padding-bottom: 3rem; text-align: center; }
+  .hero-name {
+    font-family: var(--display); font-weight: 800; letter-spacing: -.03em;
+    font-size: clamp(3.2rem, 11vw, 8.5rem); line-height: .95;
   }
-  .card {
-    background: var(--bg-2); border-left: 3px solid var(--red);
-    padding: 1.8rem; display: block; transition: transform .2s;
+  .hero-name .dot { color: var(--red); }
+  .hero-sub { color: var(--muted); margin-top: .8rem; font-size: 1.05rem; }
+
+  .stage { position: relative; width: 100%; max-width: 1100px; height: 440px; margin-top: 1rem; }
+  .side-card {
+    position: absolute; top: 40px; text-align: left; padding: 1rem 1.2rem; width: 230px;
+    animation: float 6s ease-in-out infinite;
   }
-  a.card:hover { transform: translateY(-3px); }
-  .card h3 { text-transform: uppercase; letter-spacing: .05em; margin-bottom: .5rem; }
-  .card p { color: var(--muted); }
-
-  .work-wrap { display: flex; flex-direction: column; gap: .5rem; }
-  .work {
-    aspect-ratio: 16 / 9; background: #1c1c20;
-    border: 1px dashed #333; display: flex; align-items: center; justify-content: center;
-    color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em;
+  .side-card.left { left: 0; transform: rotate(-5deg); }
+  .side-card.right { right: 0; top: 70px; transform: rotate(5deg); animation-delay: -3s; }
+  .side-card h3 { font-family: var(--display); font-size: 1.15rem; display: flex; align-items: center; gap: .6rem; }
+  .side-card p { color: var(--muted); font-size: .82rem; margin-top: .2rem; }
+  .ico {
+    width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+    background: rgba(225,29,46,.18); color: var(--red-soft); flex: none;
   }
-  .work-wrap small { color: var(--muted); }
+  .ico svg { width: 17px; height: 17px; }
+  @keyframes float { 50% { translate: 0 -10px; } }
+  .links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-  .about { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: center; }
-  .avatar {
-    aspect-ratio: 4 / 5; background: linear-gradient(160deg, #222, #0b0b0c);
-    border: 1px solid #2a2a2e; display: flex; align-items: center; justify-content: center;
-    color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em;
+  .ring-wrap { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); perspective: 1100px; width: 10px; height: 10px; }
+  .ring { position: absolute; transform-style: preserve-3d; animation: spin 32s linear infinite; }
+  .ring-tilt { transform-style: preserve-3d; transform: rotateX(-10deg); }
+  @keyframes spin { to { transform: rotateY(-360deg); } }
+  .rc {
+    position: absolute; left: -82px; top: -55px; width: 164px; height: 110px;
+    border-radius: 16px; padding: .9rem; display: flex; flex-direction: column; justify-content: flex-end;
+    border: 1px solid rgba(255,255,255,.14); backface-visibility: hidden;
+    font-size: .82rem; font-weight: 600; text-align: left; overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,.5);
   }
-  .about p { color: var(--muted); margin-bottom: 1rem; }
+  .rc b { font-family: var(--display); font-size: 1.05rem; display: block; }
+  .rc.q { background: rgba(20,16,18,.92); font-style: italic; font-weight: 500; justify-content: center; text-align: center; }
+  .rc.g1 { background: linear-gradient(140deg, #3b0a10, #e11d2e); }
+  .rc.g2 { background: linear-gradient(140deg, #120c10, #6d1020 60%, #ff4d5c); }
+  .rc.g3 { background: linear-gradient(160deg, #241014, #8c1424); }
+  .rc.g4 { background: linear-gradient(140deg, #0f0f12, #3a3a44); }
 
-  .contact-list { list-style: none; display: grid; gap: 1rem; }
-  .contact-list a { font-size: 1.3rem; font-weight: 700; }
-  .contact-list a:hover { color: var(--red); }
-  .soon { color: var(--muted); }
+  .core {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: 150px; height: 150px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff4d5c, #8a0d18 70%);
+    display: grid; place-items: center; box-shadow: 0 0 80px rgba(225,29,46,.55);
+    z-index: 2;
+  }
+  .core::before {
+    content: ""; position: absolute; inset: -14px; border-radius: 50%;
+    border: 1px dashed rgba(255,255,255,.25); animation: spin2 18s linear infinite;
+  }
+  @keyframes spin2 { to { transform: rotate(360deg); } }
+  .core svg { width: 46px; height: 46px; margin-left: 6px; }
+  .core small {
+    position: absolute; bottom: -42px; white-space: nowrap; font-size: .75rem;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+  }
 
-  .qr-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .qr-card { background: var(--bg-2); padding: 1.5rem; text-align: center; }
-  .qr-card h3 { text-transform: uppercase; margin-bottom: 1rem; color: var(--red); }
-  .qr-box { background: #fff; display: inline-block; padding: 10px; }
+  .stats { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 1.5rem; }
+  .stat { padding: .9rem 1.4rem; text-align: center; min-width: 150px; }
+  .stat b { font-family: var(--display); font-size: 1.8rem; display: block; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: .8rem; }
+
+  /* ---------- À propos ---------- */
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center; }
+  .about p { color: #d7d2d3; font-size: 1.08rem; margin-bottom: 1.1rem; max-width: 560px; }
+  .polas { position: relative; height: 380px; }
+  .pola {
+    position: absolute; width: 230px; padding: 12px 12px 44px; background: #f3efe9; border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.55); color: #333;
+  }
+  .pola .ph { aspect-ratio: 1; display: grid; place-items: center; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+  .pola em { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-style: normal; font-size: .85rem; font-weight: 600; }
+  .pola.p1 { left: 8%; top: 30px; transform: rotate(-8deg); }
+  .pola.p1 .ph { background: linear-gradient(150deg, #2a0a0f, #b3122a); }
+  .pola.p2 { right: 6%; top: 0; transform: rotate(7deg); }
+  .pola.p2 .ph { background: linear-gradient(150deg, #151518, #4b4b55); }
+
+  .timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 5rem; }
+  .tl-col h3 { font-family: var(--display); font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .6rem; }
+  .tl-item { position: relative; padding: 1.2rem 1.3rem 1.2rem 1.6rem; margin-bottom: 1rem; }
+  .tl-item::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px; background: var(--red); }
+  .tl-item .when { font-size: .75rem; font-weight: 700; color: var(--red-soft); letter-spacing: .06em; text-transform: uppercase; }
+  .tl-item h4 { font-family: var(--display); font-size: 1.1rem; margin: .15rem 0 .3rem; }
+  .tl-item p { color: var(--muted); font-size: .9rem; }
+
+  /* ---------- Réalisations ---------- */
+  .sectors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .sector {
+    position: relative; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden; padding: 1.3rem;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    border: 1px solid var(--line); transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .sector::before { content: ""; position: absolute; inset: 0; background: var(--bgimg); transition: transform .6s ease; z-index: -1; }
+  .sector::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(0,0,0,.8)); z-index: -1; }
+  .sector:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(225,29,46,.25); }
+  .sector:hover::before { transform: scale(1.08); }
+  .sector .num { position: absolute; top: 1.1rem; left: 1.3rem; font-family: var(--display); font-size: .8rem; color: rgba(255,255,255,.7); }
+  .sector h3 { font-family: var(--display); font-size: 1.45rem; line-height: 1.1; }
+  .sector p { font-size: .85rem; color: rgba(255,255,255,.75); margin: .3rem 0 .9rem; }
+  .sector .go { font-size: .8rem; font-weight: 700; display: inline-flex; gap: .4rem; align-items: center; }
+  .s1 { --bgimg: radial-gradient(circle at 70% 25%, #ff8a3d 0, transparent 40%), linear-gradient(160deg, #3a1208, #a0201a); }
+  .s2 { --bgimg: radial-gradient(circle at 30% 30%, #ff2d55 0, transparent 35%), radial-gradient(circle at 75% 60%, #6c1bd1 0, transparent 40%), #0b0610; }
+  .s3 { --bgimg: repeating-linear-gradient(135deg, rgba(255,200,0,.18) 0 14px, transparent 14px 28px), linear-gradient(170deg, #2b2b30, #6a5a40); }
+  .s4 { --bgimg: radial-gradient(circle at 50% 20%, #3e6fd6 0, transparent 45%), linear-gradient(170deg, #101626, #3a1a2a); }
+
+  .subhead { display: flex; justify-content: space-between; align-items: end; margin: 4.5rem 0 1.3rem; gap: 1rem; flex-wrap: wrap; }
+  .subhead h3 { font-family: var(--display); font-size: 1.6rem; }
+  .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .photo {
+    aspect-ratio: 3 / 4; border-radius: 16px; border: 1px dashed rgba(255,255,255,.18);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem;
+    color: var(--muted); font-size: .8rem; background: var(--panel);
+  }
+
+  /* ---------- Compétences ---------- */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .skill { padding: 2rem; }
+  .skill h3 { font-family: var(--display); font-size: 1.6rem; display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem; }
+  .skill ul { list-style: none; margin-bottom: 1.3rem; }
+  .skill li { color: #d7d2d3; padding: .25rem 0 .25rem 1.1rem; position: relative; }
+  .skill li::before { content: ""; position: absolute; left: 0; top: .8rem; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+  .chips { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+  .ba { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); min-height: 280px; user-select: none; touch-action: pan-y; cursor: ew-resize; --pos: 50%; }
+  .ba svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ba .log { clip-path: inset(0 calc(100% - var(--pos)) 0 0); filter: saturate(.25) contrast(.72) brightness(1.18); }
+  .ba .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: #fff; transform: translateX(-1px); }
+  .ba .handle::after {
+    content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 40px; height: 40px; border-radius: 50%; background: rgba(10,10,12,.85); border: 1px solid #fff;
+    display: grid; place-items: center; font-weight: 700; font-size: .9rem;
+  }
+  .ba .tag { position: absolute; top: 14px; padding: .3rem .7rem; border-radius: 999px; background: rgba(0,0,0,.6); font-size: .75rem; font-weight: 700; }
+  .ba .tag.l { left: 14px; } .ba .tag.r { right: 14px; }
+  .ba input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: ew-resize; }
+
+  /* ---------- Contact ---------- */
+  .contact { text-align: center; padding: 4rem 2rem; }
+  .contact h2 { margin-bottom: 1rem; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 2rem; }
+  .contact-row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .copied { display: block; margin-top: 1rem; color: var(--red-soft); font-size: .85rem; min-height: 1.3em; }
+  .socials { display: flex; gap: .8rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+
+  footer { padding: 2.5rem 6vw 3rem; text-align: center; color: var(--muted); font-size: .85rem; }
+  footer b { font-family: var(--display); color: var(--text); font-size: 1.1rem; display: block; margin-bottom: .3rem; }
+
+  /* ---------- Pages secteur ---------- */
+  .sector-page { padding-top: 7rem; min-height: 100vh; }
+  .crumb { font-size: .85rem; color: var(--muted); margin-bottom: 1.5rem; display: inline-flex; gap: .5rem; align-items: center; }
+  .crumb a { color: var(--text); font-weight: 600; }
+  .crumb a:hover { color: var(--red-soft); }
+  .sp-head { border-radius: 26px; padding: 3.5rem 2.5rem; margin-bottom: 2.5rem; position: relative; overflow: hidden; border: 1px solid var(--line); }
+  .sp-head::before { content: ""; position: absolute; inset: 0; background: var(--bgimg); opacity: .75; z-index: -1; }
+  .sp-head h1 { font-family: var(--display); font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -.02em; }
+  .sp-head p { max-width: 580px; margin-top: 1rem; color: rgba(255,255,255,.85); font-size: 1.05rem; }
+  .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .vid { display: flex; flex-direction: column; gap: .6rem; }
+  .vid .frame {
+    aspect-ratio: 16 / 9; border-radius: 16px; border: 1px dashed rgba(255,255,255,.18); background: var(--panel);
+    display: grid; place-items: center; color: var(--muted); font-size: .8rem;
+  }
+  .vid small { color: var(--muted); }
+  .offer { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.2rem; margin-top: 2.5rem; }
+  .offer .panel { padding: 2rem; }
+  .offer h3 { font-family: var(--display); font-size: 1.4rem; margin-bottom: 1rem; }
+  .offer ul { list-style: none; }
+  .offer li { padding: .35rem 0 .35rem 1.1rem; position: relative; color: #d7d2d3; }
+  .offer li::before { content: ""; position: absolute; left: 0; top: .9rem; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+  .offer .cta { display: flex; flex-direction: column; justify-content: center; gap: 1rem; background: linear-gradient(150deg, rgba(225,29,46,.25), rgba(255,255,255,.03)); }
+
+  /* ---------- QR ---------- */
+  .qr-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .qr-card { padding: 1.5rem; text-align: center; }
+  .qr-card h3 { font-family: var(--display); margin-bottom: 1rem; }
+  .qr-box { background: #fff; display: inline-block; padding: 10px; border-radius: 10px; }
   .qr-box svg { display: block; width: 180px; height: 180px; }
   .qr-card small { display: block; margin-top: .8rem; color: var(--muted); word-break: break-all; }
 
-  footer {
-    padding: 2rem 6vw; text-align: center; color: var(--muted);
-    font-size: .85rem; border-top: 1px solid #1f1f23;
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .about, .timeline, .skills, .offer { grid-template-columns: 1fr; }
+    .sectors, .photos { grid-template-columns: repeat(2, 1fr); }
+    .videos { grid-template-columns: 1fr; }
+    .polas { height: 320px; }
+    .pola { width: 180px; }
+    .ba { min-height: 230px; }
   }
-
   @media (max-width: 720px) {
-    nav a { margin-left: .8rem; font-size: .7rem; }
-    .view { padding-top: 9rem; }
+    .stage { height: 320px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: 100%; }
+    .stat { min-width: 0; padding: .7rem .4rem; }
+    .stat b { font-size: 1.3rem; }
+    .stat span { font-size: .68rem; line-height: 1.3; display: block; }
+    .side-card { display: none; }
+    .links { display: none; }
+    .rc { width: 124px; height: 86px; left: -62px; top: -43px; font-size: .7rem; padding: .6rem; }
+    .rc b { font-size: .85rem; }
+    .core { width: 110px; height: 110px; }
+    .core svg { width: 34px; height: 34px; }
+    .nav a { padding: .45rem .75rem; font-size: .78rem; }
+    section { padding: 5rem 5vw; }
+    .sp-head { padding: 2.5rem 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">Rémi<span>.</span>Dupart</div>
-  <nav>
-    <a href="#videos" data-nav="videos">Vidéos</a>
-    <a href="#contact" data-nav="contact">Contact</a>
-  </nav>
-</header>
+<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
 
-<!-- ACCUEIL -->
-<section class="view hero-view" data-view="accueil">
-  <p class="kicker">Vidéaste &amp; Photographe · Valence</p>
-  <h1>Des images<br><em>qui marquent</em></h1>
-  <p class="lead">Captation, montage et photo pour les entreprises et les collectivités.</p>
-  <a class="btn" href="#videos">Voir mes vidéos</a>
-</section>
+<nav class="nav" aria-label="Navigation principale">
+  <a href="#accueil" data-nav="accueil">Accueil</a>
+  <a href="#apropos" data-nav="apropos">À propos</a>
+  <a href="#realisations" data-nav="realisations">Réalisations</a>
+  <a href="#competences" data-nav="competences">Compétences</a>
+  <a href="#contact" data-nav="contact">Contact</a>
+</nav>
 
-<!-- VIDEOS -->
-<section class="view" data-view="videos" hidden>
-  <p class="kicker">Vidéos</p>
-  <h2>Mes réalisations par secteur</h2>
-  <p class="lead" style="margin-bottom:3rem">Choisissez un secteur pour voir les vidéos réalisées.</p>
-  <div class="grid">
-    <a class="card" href="#restauration"><h3>Restauration</h3><p>Restaurants, bars, traiteurs.</p></a>
-    <a class="card" href="#boite-de-nuit"><h3>Boîte de nuit</h3><p>Soirées, événements, ambiance.</p></a>
-    <a class="card" href="#btp"><h3>BTP</h3><p>Chantiers, réalisations, savoir-faire.</p></a>
-    <a class="card" href="#mairie"><h3>Mairie</h3><p>Communication locale et événements publics.</p></a>
+<!-- =================== PAGE PRINCIPALE =================== -->
+<main data-view="home">
+
+  <!-- ACCUEIL -->
+  <section id="accueil">
+    <h1 class="hero-name">remi<span class="dot">.</span>films</h1>
+    <p class="hero-sub">Vidéaste &amp; photographe · Valence et alentours</p>
+
+    <div class="stage">
+      <svg class="links" viewBox="0 0 1100 440" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M120 120 C 160 300, 320 360, 470 300" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <path d="M980 150 C 940 320, 780 370, 630 300" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2" stroke-dasharray="4 6"/>
+      </svg>
+
+      <div class="side-card left panel">
+        <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></span>Vidéaste</h3>
+        <p>Tournage, montage, étalonnage</p>
+      </div>
+      <div class="side-card right panel">
+        <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Photographe</h3>
+        <p>Portrait, événement, retouche</p>
+      </div>
+
+      <div class="ring-wrap" aria-hidden="true">
+        <div class="ring-tilt">
+          <div class="ring" id="ring">
+            <div class="rc g1"><b>Restauration</b>Plats, salle, ambiance</div>
+            <div class="rc q">« Chaque lieu a une histoire à raconter. »</div>
+            <div class="rc g2"><b>Boîte de nuit</b>Aftermovies &amp; teasers</div>
+            <div class="rc g4"><b>300+</b>vidéos réalisées</div>
+            <div class="rc g3"><b>BTP</b>Chantiers &amp; savoir-faire</div>
+            <div class="rc q">« Une bonne lumière vaut mille effets. »</div>
+            <div class="rc g2"><b>Mairie</b>Vie locale &amp; événements</div>
+            <div class="rc g1"><b>Montage</b>DaVinci Resolve</div>
+          </div>
+        </div>
+      </div>
+
+      <a class="core" href="#realisations" aria-label="Voir mes réalisations">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <small>Voir mes réalisations</small>
+      </a>
+    </div>
+
+    <div class="stats">
+      <div class="stat panel"><b>300+</b><span>vidéos réalisées</span></div>
+      <div class="stat panel"><b>1 an</b><span>en agence de communication</span></div>
+      <div class="stat panel"><b>4</b><span>secteurs accompagnés</span></div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section id="apropos">
+    <div class="wrap">
+      <div class="about">
+        <div class="reveal">
+          <span class="eyebrow">À propos</span>
+          <h2 class="title">Des images qui<br>donnent envie de venir.</h2>
+          <p>Moi c'est <span class="hl">Rémi</span>, <span class="hl">vidéaste</span> et <span class="hl">photographe</span> basé à Valence. Après un an en agence de communication et plus de <span class="hl">300 vidéos</span> pour des restaurants, des boîtes de nuit, des boulangeries ou des entreprises du bâtiment, je me lance en indépendant.</p>
+          <p>Mon rôle : comprendre ce qui rend votre lieu ou votre métier unique, puis le montrer avec le bon <span class="hl">cadrage</span>, la bonne <span class="hl">lumière</span> et un <span class="hl">montage</span> rythmé, pensé pour vos réseaux sociaux.</p>
+        </div>
+        <div class="polas reveal">
+          <div class="pola p1"><div class="ph">Ta photo</div><em>Sur le terrain</em></div>
+          <div class="pola p2"><div class="ph">Ta photo</div><em>Valence</em></div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-col reveal">
+          <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Formation</h3>
+          <div class="tl-item panel">
+            <span class="when">Eicar Lyon</span>
+            <h4>Technicien audiovisuel multi-techniques</h4>
+            <p>Titre RNCP 40666 : prise de vue, son, gestion du matériel et post-production.</p>
+          </div>
+        </div>
+        <div class="tl-col reveal">
+          <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>Expérience</h3>
+          <div class="tl-item panel">
+            <span class="when">2025 – 2026 · Alternance</span>
+            <h4>Agence Infini</h4>
+            <p>Photographe vidéaste. Plus de 300 vidéos pour des boîtes de nuit, restaurants, boulangeries et entreprises du bâtiment.</p>
+          </div>
+          <div class="tl-item panel">
+            <span class="when">Stage · 2 mois</span>
+            <h4>Studio Streamset</h4>
+            <p>Montage et prises de vue pour promouvoir le studio sur les réseaux sociaux.</p>
+          </div>
+          <div class="tl-item panel">
+            <span class="when">Stage</span>
+            <h4>PCL</h4>
+            <p>Captation et montage.</p>
+          </div>
+          <div class="tl-item panel">
+            <span class="when">Projets</span>
+            <h4>Boxe &amp; documentaire</h4>
+            <p>Montages pour les marques Tiger Gym, LLB et EAO. Monteur sur le documentaire Free Ride.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉALISATIONS -->
+  <section id="realisations">
+    <div class="wrap">
+      <span class="eyebrow reveal">Réalisations</span>
+      <h2 class="title reveal">Choisissez votre secteur.</h2>
+      <div class="sectors">
+        <a class="sector s1 reveal" href="#restauration"><span class="num">01</span><h3>Restau&shy;ration</h3><p>Restaurants, bars, traiteurs</p><span class="go">Voir les vidéos →</span></a>
+        <a class="sector s2 reveal" href="#boite-de-nuit"><span class="num">02</span><h3>Boîte de nuit</h3><p>Soirées, aftermovies, teasers</p><span class="go">Voir les vidéos →</span></a>
+        <a class="sector s3 reveal" href="#btp"><span class="num">03</span><h3>BTP</h3><p>Chantiers, réalisations</p><span class="go">Voir les vidéos →</span></a>
+        <a class="sector s4 reveal" href="#mairie"><span class="num">04</span><h3>Mairie</h3><p>Collectivités, événements</p><span class="go">Voir les vidéos →</span></a>
+      </div>
+
+      <div class="subhead reveal">
+        <h3>Photos</h3>
+        <span class="chip">Portrait · Événement · Produit · Lieu</span>
+      </div>
+      <div class="photos">
+        <div class="photo reveal"><span class="chip">Portrait</span>Photo à ajouter</div>
+        <div class="photo reveal"><span class="chip">Événement</span>Photo à ajouter</div>
+        <div class="photo reveal"><span class="chip">Produit</span>Photo à ajouter</div>
+        <div class="photo reveal"><span class="chip">Lieu</span>Photo à ajouter</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section id="competences">
+    <div class="wrap">
+      <span class="eyebrow reveal">Compétences</span>
+      <h2 class="title reveal">Du tournage à la livraison.</h2>
+      <div class="skills">
+        <div class="skill panel reveal">
+          <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></span>Vidéo</h3>
+          <ul>
+            <li>Tournage, cadrage et captation sonore</li>
+            <li>Montage rythmé pour les réseaux sociaux</li>
+            <li>Étalonnage</li>
+            <li>Formats courts : Reels, TikTok, Shorts</li>
+          </ul>
+          <div class="chips"><span class="chip">DaVinci Resolve</span></div>
+        </div>
+
+        <div class="ba reveal" id="ba1">
+          <svg class="scene" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a4a"/><stop offset=".55" stop-color="#f0603a"/><stop offset="1" stop-color="#ffc46b"/></linearGradient>
+              <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e86a45"/><stop offset="1" stop-color="#1c1430"/></linearGradient>
+            </defs>
+            <rect width="600" height="340" fill="url(#sky)"/>
+            <circle cx="380" cy="205" r="46" fill="#ffe3a1"/>
+            <path d="M0 220 L90 150 L170 205 L260 130 L350 215 L450 160 L600 225 V340 H0Z" fill="#3b1f3a"/>
+            <rect y="235" width="600" height="105" fill="url(#sea)"/>
+            <rect x="330" y="245" width="100" height="4" fill="#ffe3a1" opacity=".7"/>
+            <rect x="350" y="262" width="60" height="3" fill="#ffe3a1" opacity=".5"/>
+            <path d="M0 340 L0 280 Q 120 250 220 300 L260 340Z" fill="#12101a"/>
+          </svg>
+          <svg class="scene log" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="340" fill="url(#sky)"/>
+            <circle cx="380" cy="205" r="46" fill="#ffe3a1"/>
+            <path d="M0 220 L90 150 L170 205 L260 130 L350 215 L450 160 L600 225 V340 H0Z" fill="#3b1f3a"/>
+            <rect y="235" width="600" height="105" fill="url(#sea)"/>
+            <rect x="330" y="245" width="100" height="4" fill="#ffe3a1" opacity=".7"/>
+            <rect x="350" y="262" width="60" height="3" fill="#ffe3a1" opacity=".5"/>
+            <path d="M0 340 L0 280 Q 120 250 220 300 L260 340Z" fill="#12101a"/>
+          </svg>
+          <span class="tag l">Log</span><span class="tag r">Étalonné</span>
+          <div class="handle"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après étalonnage">
+        </div>
+
+        <div class="ba reveal" id="ba2">
+          <svg class="scene" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="room" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#ff9a52"/><stop offset=".6" stop-color="#6e1d18"/><stop offset="1" stop-color="#1a0b0a"/></radialGradient>
+            </defs>
+            <rect width="600" height="340" fill="url(#room)"/>
+            <circle cx="150" cy="60" r="14" fill="#ffd28a"/><circle cx="300" cy="50" r="14" fill="#ffd28a"/><circle cx="450" cy="60" r="14" fill="#ffd28a"/>
+            <ellipse cx="300" cy="270" rx="230" ry="40" fill="#2a120f"/>
+            <ellipse cx="300" cy="255" rx="120" ry="30" fill="#f3efe9"/>
+            <ellipse cx="300" cy="248" rx="70" ry="16" fill="#c2492b"/>
+            <circle cx="280" cy="243" r="7" fill="#6fae4a"/><circle cx="318" cy="246" r="6" fill="#6fae4a"/>
+          </svg>
+          <svg class="scene log" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="340" fill="url(#room)"/>
+            <circle cx="150" cy="60" r="14" fill="#ffd28a"/><circle cx="300" cy="50" r="14" fill="#ffd28a"/><circle cx="450" cy="60" r="14" fill="#ffd28a"/>
+            <ellipse cx="300" cy="270" rx="230" ry="40" fill="#2a120f"/>
+            <ellipse cx="300" cy="255" rx="120" ry="30" fill="#f3efe9"/>
+            <ellipse cx="300" cy="248" rx="70" ry="16" fill="#c2492b"/>
+            <circle cx="280" cy="243" r="7" fill="#6fae4a"/><circle cx="318" cy="246" r="6" fill="#6fae4a"/>
+          </svg>
+          <span class="tag l">Brut</span><span class="tag r">Retouché</span>
+          <div class="handle"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après retouche">
+        </div>
+
+        <div class="skill panel reveal">
+          <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Photo</h3>
+          <ul>
+            <li>Portraits et photos d'équipe</li>
+            <li>Plats, produits et lieux</li>
+            <li>Événements et soirées</li>
+            <li>Retouche</li>
+          </ul>
+          <div class="chips"><span class="chip">Outils à préciser</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact panel reveal">
+        <span class="eyebrow">Contact</span>
+        <h2 class="title">Un projet ? Parlons-en.</h2>
+        <p>Restaurant, boîte de nuit, entreprise du bâtiment ou collectivité : appelez-moi pour en discuter, le devis est gratuit.</p>
+        <div class="contact-row">
+          <a class="btn" href="tel:+33768687836">📞 07 68 68 78 36</a>
+          <button class="btn ghost" id="copy-phone" type="button">Copier le numéro</button>
+        </div>
+        <span class="copied" id="copied" aria-live="polite"></span>
+        <div class="socials">
+          <span class="chip">✉️ Email pro : bientôt disponible</span>
+          <span class="chip">📷 Instagram : bientôt disponible</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =================== PAGES SECTEUR =================== -->
+<section class="sector-page" data-view="restauration" hidden>
+  <div class="wrap">
+    <div class="crumb"><a href="#realisations">← Réalisations</a> / Restauration</div>
+    <div class="sp-head s1">
+      <span class="eyebrow">01 · Restauration</span>
+      <h1>Votre cuisine,<br>votre ambiance.</h1>
+      <p>Des vidéos qui donnent faim et qui donnent envie de réserver : vos plats, votre équipe, votre salle.</p>
+    </div>
+    <div class="videos">
+      <div class="vid"><div class="frame">Vidéo à ajouter</div><small>Nom du restaurant · année</small></div>
+      <div class="vid"><div class="frame">Vidéo à ajouter</div><small>Reportage plats · année</small></div>
+      <div class="vid"><div class="frame">Vidéo à ajouter</div><small>Ambiance en salle · année</small></div>
+    </div>
+    <div class="offer">
+      <div class="panel"><h3>Ce que je propose</h3><ul>
+        <li>Vidéo de présentation du restaurant</li>
+        <li>Reels et TikTok sur vos plats</li>
+        <li>Coulisses en cuisine et portrait du chef</li>
+        <li>Photos de la carte pour vos menus et vos réseaux</li>
+      </ul></div>
+      <div class="panel cta"><h3>Un projet pour votre établissement ?</h3><a class="btn" href="#contact">Me contacter</a></div>
+    </div>
   </div>
 </section>
 
-<!-- RESTAURATION -->
-<section class="view" data-view="restauration" hidden>
-  <p class="kicker"><a href="#videos">Vidéos</a> / Restauration</p>
-  <h2>Votre cuisine, votre ambiance</h2>
-  <p class="lead" style="margin-bottom:3rem">Vidéos de présentation, reportages sur vos plats et contenus pour vos réseaux sociaux.</p>
-  <div class="grid">
-    <div class="work-wrap"><div class="work">Vidéo à ajouter</div><small>Nom du restaurant · année</small></div>
-    <div class="work-wrap"><div class="work">Vidéo à ajouter</div><small>Reportage plats · année</small></div>
-    <div class="work-wrap"><div class="work">Vidéo à ajouter</div><small>Ambiance en salle · année</small></div>
+<section class="sector-page" data-view="boite-de-nuit" hidden>
+  <div class="wrap">
+    <div class="crumb"><a href="#realisations">← Réalisations</a> / Boîte de nuit</div>
+    <div class="sp-head s2">
+      <span class="eyebrow">02 · Boîte de nuit</span>
+      <h1>L'énergie<br>de la nuit.</h1>
+      <p>Des aftermovies et des teasers qui font revenir votre public et remplissent vos prochaines soirées.</p>
+    </div>
+    <div class="videos">
+      <div class="vid"><div class="frame">Vidéo à ajouter</div><small>Aftermovie · année</small></div>
+      <div class="vid"><div class="frame">Vidéo à ajouter</div><small>Soirée à thème · année</small></div>
+      <div class="vid"><div class="frame">Vidéo à ajouter</div><small>Teaser événement · année</small></div>
+    </div>
+    <div class="offer">
+      <div class="panel"><h3>Ce que je propose</h3><ul>
+        <li>Aftermovies de soirée</li>
+        <li>Teasers pour annoncer vos événements</li>
+        <li>Formats courts pour Instagram et TikTok</li>
+        <li>Photos de soirée</li>
+      </ul></div>
+      <div class="panel cta"><h3>Une soirée à filmer ?</h3><a class="btn" href="#contact">Me contacter</a></div>
+    </div>
   </div>
 </section>
 
-<!-- BOITE DE NUIT -->
-<section class="view" data-view="boite-de-nuit" hidden>
-  <p class="kicker"><a href="#videos">Vidéos</a> / Boîte de nuit</p>
-  <h2>L'énergie de la nuit</h2>
-  <p class="lead" style="margin-bottom:3rem">Aftermovies, soirées à thème et promotion de vos événements.</p>
-  <div class="grid">
-    <div class="work-wrap"><div class="work">Vidéo à ajouter</div><small>Aftermovie · année</small></div>
-    <div class="work-wrap"><div class="work">Vidéo à ajouter</div><small>Soirée à thème · année</small></div>
-    <div class="work-wrap"><div class="work">Vidéo à ajouter</div><small>Teaser événement · année</small></div>
+<section class="sector-page" data-view="btp" hidden>
+  <div class="wrap">
+    <div class="crumb"><a href="#realisations">← Réalisations</a> / BTP</div>
+    <div class="sp-head s3">
+      <span class="eyebrow">03 · BTP</span>
+      <h1>Le savoir-faire<br>en images.</h1>
+      <p>Montrez la qualité de votre travail, du premier coup de pelle à la remise des clés.</p>
+    </div>
+    <div class="videos">
+      <div class="vid"><div class="frame">Vidéo à ajouter</div><small>Suivi de chantier · année</small></div>
+      <div class="vid"><div class="frame">Vidéo à ajouter</div><small>Réalisation livrée · année</small></div>
+      <div class="vid"><div class="frame">Vidéo à ajouter</div><small>Présentation entreprise · année</small></div>
+    </div>
+    <div class="offer">
+      <div class="panel"><h3>Ce que je propose</h3><ul>
+        <li>Suivi de chantier en vidéo</li>
+        <li>Film de présentation de votre entreprise</li>
+        <li>Avant / après de vos réalisations</li>
+        <li>Contenus pour le recrutement</li>
+      </ul></div>
+      <div class="panel cta"><h3>Un chantier à mettre en valeur ?</h3><a class="btn" href="#contact">Me contacter</a></div>
+    </div>
   </div>
 </section>
 
-<!-- BTP -->
-<section class="view" data-view="btp" hidden>
-  <p class="kicker"><a href="#videos">Vidéos</a> / BTP</p>
-  <h2>Le savoir-faire en images</h2>
-  <p class="lead" style="margin-bottom:3rem">Suivi de chantier, présentation de vos réalisations et films de présentation d'entreprise.</p>
-  <div class="grid">
-    <div class="work-wrap"><div class="work">Vidéo à ajouter</div><small>Chantier · année</small></div>
-    <div class="work-wrap"><div class="work">Vidéo à ajouter</div><small>Réalisation livrée · année</small></div>
-    <div class="work-wrap"><div class="work">Vidéo à ajouter</div><small>Présentation entreprise · année</small></div>
+<section class="sector-page" data-view="mairie" hidden>
+  <div class="wrap">
+    <div class="crumb"><a href="#realisations">← Réalisations</a> / Mairie</div>
+    <div class="sp-head s4">
+      <span class="eyebrow">04 · Mairie &amp; collectivités</span>
+      <h1>Communiquer<br>localement.</h1>
+      <p>Des vidéos claires et vivantes pour informer les habitants et faire rayonner votre commune.</p>
+    </div>
+    <div class="videos">
+      <div class="vid"><div class="frame">Vidéo à ajouter</div><small>Film institutionnel · année</small></div>
+      <div class="vid"><div class="frame">Vidéo à ajouter</div><small>Événement municipal · année</small></div>
+      <div class="vid"><div class="frame">Vidéo à ajouter</div><small>Reportage local · année</small></div>
+    </div>
+    <div class="offer">
+      <div class="panel"><h3>Ce que je propose</h3><ul>
+        <li>Couverture d'événements municipaux</li>
+        <li>Films de présentation de la commune</li>
+        <li>Vidéos d'information pour les habitants</li>
+        <li>Photos pour le bulletin municipal</li>
+      </ul></div>
+      <div class="panel cta"><h3>Un projet pour votre commune ?</h3><a class="btn" href="#contact">Me contacter</a></div>
+    </div>
   </div>
 </section>
 
-<!-- MAIRIE -->
-<section class="view" data-view="mairie" hidden>
-  <p class="kicker"><a href="#videos">Vidéos</a> / Mairie &amp; collectivités</p>
-  <h2>Communiquer localement</h2>
-  <p class="lead" style="margin-bottom:3rem">Films institutionnels, reportages d'événements et contenus pour l'information des habitants.</p>
-  <div class="grid">
-    <div class="work-wrap"><div class="work">Vidéo à ajouter</div><small>Film institutionnel · année</small></div>
-    <div class="work-wrap"><div class="work">Vidéo à ajouter</div><small>Événement municipal · année</small></div>
-    <div class="work-wrap"><div class="work">Vidéo à ajouter</div><small>Reportage local · année</small></div>
+<!-- QR CODES (ouvrir avec #qr) -->
+<section class="sector-page" data-view="qr" hidden>
+  <div class="wrap">
+    <span class="eyebrow">Usage interne</span>
+    <h2 class="title">QR codes par secteur</h2>
+    <div class="qr-grid" id="qr-grid"></div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="view" data-view="contact" hidden>
-  <p class="kicker">Contact</p>
-  <h2>Travaillons ensemble</h2>
-  <ul class="contact-list">
-    <li><a href="tel:+33768686836">07 68 68 78 36</a></li>
-    <li class="soon">Email professionnel : bientôt disponible</li>
-    <li class="soon">Instagram : bientôt disponible</li>
-  </ul>
-</section>
-
-<!-- QR CODES (à ouvrir avec #qr, pour impression ou capture) -->
-<section class="view" data-view="qr" hidden>
-  <p class="kicker">Usage interne</p>
-  <h2>QR codes par secteur</h2>
-  <div class="qr-grid" id="qr-grid"></div>
-</section>
-
-<footer>© 2026 Rémi Dupart · Valence, France</footer>
+<footer>
+  <b>remi<span style="color:var(--red)">.</span>films</b>
+  Rémi Dupart · Vidéaste &amp; photographe · Valence · © 2026
+</footer>
 
 <script>
-  // Remplacer par l'adresse définitive du site (ex. GitHub Pages ou domaine perso) une fois publié.
+  // Adresse publique du site, utilisée pour les QR codes.
   const BASE = "https://rdupart01-code.github.io/remi.films/";
 
   const SECTORS = [
@@ -230,27 +685,96 @@
     { key: "btp", label: "BTP" },
     { key: "mairie", label: "Mairie" }
   ];
+  const HOME_SECTIONS = ["accueil", "apropos", "realisations", "competences", "contact"];
+  const ALIASES = { videos: "realisations" };
+  const PAGES = SECTORS.map(s => s.key).concat(["qr"]);
 
-  const VIEWS = ["accueil", "videos", "restauration", "boite-de-nuit", "btp", "mairie", "contact", "qr"];
-
-  function show() {
-    const h = location.hash.slice(1);
-    const name = VIEWS.includes(h) ? h : "accueil";
-    document.querySelectorAll("[data-view]").forEach(v => {
-      v.hidden = v.dataset.view !== name;
-    });
-    document.querySelectorAll("nav a[data-nav]").forEach(a => {
-      a.classList.toggle("active", a.dataset.nav === name || (a.dataset.nav === "videos" && SECTORS.some(s => s.key === name)));
-    });
-    window.scrollTo(0, 0);
+  /* ---------- Navigation ---------- */
+  function setActive(name) {
+    document.querySelectorAll(".nav a").forEach(a => a.classList.toggle("active", a.dataset.nav === name));
   }
 
-  function buildQr() {
+  function route() {
+    let h = decodeURIComponent(location.hash.slice(1));
+    h = ALIASES[h] || h;
+    const isPage = PAGES.includes(h);
+    document.querySelectorAll("[data-view]").forEach(v => {
+      v.hidden = isPage ? v.dataset.view !== h : v.dataset.view !== "home";
+    });
+    if (isPage) {
+      window.scrollTo(0, 0);
+      setActive(h === "qr" ? "" : "realisations");
+    } else {
+      const target = document.getElementById(HOME_SECTIONS.includes(h) ? h : "accueil");
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth" }));
+      setActive(HOME_SECTIONS.includes(h) ? h : "accueil");
+    }
+    revealVisible();
+  }
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const h = a.getAttribute("href");
+    if (h === location.hash) { e.preventDefault(); route(); }
+  });
+  window.addEventListener("hashchange", route);
+
+  // Met en surbrillance la section visible pendant le défilement
+  const spy = new IntersectionObserver(entries => {
+    if (document.querySelector('[data-view="home"]').hidden) return;
+    entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  HOME_SECTIONS.forEach(id => spy.observe(document.getElementById(id)));
+
+  /* ---------- Apparition au défilement ---------- */
+  const rev = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); rev.unobserve(en.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => rev.observe(el));
+  function revealVisible() {
+    document.querySelectorAll(".reveal:not(.in)").forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) el.classList.add("in");
+    });
+  }
+
+  /* ---------- Anneau 3D ---------- */
+  function layoutRing() {
+    const cards = document.querySelectorAll("#ring .rc");
+    const radius = innerWidth < 720 ? 170 : 290;
+    cards.forEach((c, i) => {
+      c.style.transform = `rotateY(${i * 360 / cards.length}deg) translateZ(${radius}px)`;
+    });
+  }
+  layoutRing();
+  window.addEventListener("resize", layoutRing);
+
+  /* ---------- Avant / après ---------- */
+  document.querySelectorAll(".ba").forEach(ba => {
+    const input = ba.querySelector("input");
+    const set = v => ba.style.setProperty("--pos", v + "%");
+    input.addEventListener("input", () => set(input.value));
+  });
+
+  /* ---------- Copier le numéro ---------- */
+  document.getElementById("copy-phone").addEventListener("click", async () => {
+    const out = document.getElementById("copied");
+    try {
+      await navigator.clipboard.writeText("07 68 68 78 36");
+      out.textContent = "Numéro copié.";
+    } catch (e) {
+      out.textContent = "Copie impossible ici : 07 68 68 78 36";
+    }
+  });
+
+  /* ---------- QR codes ---------- */
+  (function buildQr() {
     const grid = document.getElementById("qr-grid");
     SECTORS.forEach(s => {
       const url = BASE + "#" + s.key;
       const card = document.createElement("div");
-      card.className = "qr-card";
+      card.className = "qr-card panel";
       let inner = "";
       try {
         const qr = qrcode(0, "M");
@@ -258,17 +782,14 @@
         qr.make();
         inner = qr.createSvgTag({ cellSize: 4, margin: 2 });
       } catch (e) {
-        inner = "<p style='color:#333'>QR indisponible</p>";
+        inner = "<p style='color:#333;padding:1rem'>QR indisponible</p>";
       }
       card.innerHTML = `<h3>${s.label}</h3><div class="qr-box">${inner}</div><small>${url}</small>`;
       grid.appendChild(card);
     });
-  }
+  })();
 
-  window.addEventListener("hashchange", show);
-  buildQr();
-  show();
+  route();
 </script>
-
 </body>
 </html>
