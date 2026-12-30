@@ -113,7 +113,7 @@
   #accueil { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding-top: 6.5rem; padding-bottom: 3rem; text-align: center; }
   .hero-name {
     font-family: var(--display); font-weight: 800; letter-spacing: -.03em;
-    font-size: clamp(3.2rem, 11vw, 8.5rem); line-height: .95; text-transform: uppercase;
+    font-size: clamp(1.8rem, 11vw, 8.5rem); line-height: .95; text-transform: uppercase; white-space: nowrap; max-width: 100%;
   }
   .hero-name .dot { color: var(--red); }
   .hero-sub { color: var(--muted); margin-top: .8rem; font-size: 1.05rem; }
@@ -747,6 +747,23 @@
       if (r.top < innerHeight && r.bottom > 0) el.classList.add("in");
     });
   }
+
+  /* ---------- Titre toujours entier, quelle que soit la largeur ---------- */
+  function fitTitle() {
+    const t = document.querySelector(".hero-name");
+    if (!t) return;
+    t.style.fontSize = "";
+    const avail = t.parentElement.clientWidth - 16;
+    let size = parseFloat(getComputedStyle(t).fontSize);
+    let guard = 0;
+    while (t.scrollWidth > avail && size > 20 && guard++ < 60) {
+      size -= 1;
+      t.style.fontSize = size + "px";
+    }
+  }
+  fitTitle();
+  window.addEventListener("resize", fitTitle);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
 
   /* ---------- Anneau 3D ---------- */
   function layoutRing() {
